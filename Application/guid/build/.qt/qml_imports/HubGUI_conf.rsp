@@ -1,0 +1,9 @@
+-rootPath
+/home/lqf/VMShare/HubGUI
+-cmake-output
+-output-file
+/home/lqf/VMShare/HubGUI/build/.qt/qml_imports/HubGUI_conf.cmake
+-importPath
+/home/lqf/VMShare/HubGUI/build
+-importPath
+/home/lqf/qt-cmake/arm-buildroot-linux-gnueabihf/sysroot/usr/lib/qt6/qml

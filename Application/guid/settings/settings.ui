@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Settings</class>
+ <widget class="QDialog" name="Settings">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Settings</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ================= 主窗口背景 ================= */
+QWidget#Settings {
+    background-color: #F0F2F5;
+}
+
+/* ================= 左侧栏 ================= */
+QFrame#sideBar {
+    background-color: #1E2A38;
+}
+
+QPushButton#backButton {
+    color: #FFFFFF;
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding-left: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#backButton:hover {
+    background-color: rgba(255,255,255,25);
+}
+QPushButton#backButton:pressed {
+    background-color: rgba(255,255,255,45);
+}
+
+QListWidget#navList {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #B8C4D0;
+    font-size: 15px;
+}
+QListWidget#navList::item {
+    height: 52px;
+    padding-left: 24px;
+    border-left: 3px solid transparent;
+}
+QListWidget#navList::item:hover {
+    background-color: rgba(255,255,255,15);
+}
+QListWidget#navList::item:selected {
+    background-color: rgba(59,130,246,50);
+    color: #FFFFFF;
+    border-left: 3px solid #3B82F6;
+}
+
+/* ================= 页面标题 ================= */
+QLabel#networkTitleLabel,
+QLabel#soundTitleLabel,
+QLabel#brightnessTitleLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+}
+
+/* ================= 卡片容器 ================= */
+QFrame#currentCard,
+QFrame#headphoneCard,
+QFrame#speakerCard,
+QFrame#autoCard,
+QFrame#brightnessCard {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* ================= 网络页 ================= */
+QLabel#currentWifiTitle {
+    font-size: 18px;
+    color: #667085;
+}
+QLabel#currentWifiName {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1E2A38;
+}
+QLabel#currentStatusText {
+    font-size: 18px;
+    color: #667085;
+}
+
+QLabel#wifiListTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+}
+
+QPushButton#scanButton {
+    background-color:rgb(64, 64, 64);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 22px;
+    margin-right:12px;
+    font-size: 14px;
+}
+QPushButton#scanButton:hover {
+    background-color: rgb(80, 80, 80);
+}
+
+QListWidget#wifiList {
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    color: #1E2A38;
+}
+QListWidget#wifiList::item {
+    height: 48px;
+    padding-left: 20px;
+    border-radius: 12px;
+    border-bottom: 1px solid #F0F2F5;
+}
+QListWidget#wifiList::item:hover {
+    border-radius: 12px;
+    background-color: #F5F7FA;
+}
+QListWidget#wifiList::item:selected {
+    border-radius: 12px;
+    background-color: #EBF2FE;
+    color: #1E2A38;
+}
+
+/* ================= 声音 / 亮度页 ================= */
+QLabel#headphoneLabel,
+QLabel#speakerLabel,
+QLabel#brightnessLabel,
+QLabel#autoLabel {
+    font-size: 20px;
+    color: #1E2A38;
+}
+QLabel#headphoneValue,
+QLabel#speakerValue,
+QLabel#brightnessValue {
+    font-size: 20px;
+    color: #667085;
+}
+
+/* ================= 滑块 ================= */
+QSlider {
+    min-height: 24px;
+}
+QSlider::groove:horizontal {
+    height: 8px;
+    background: #E4E7EC;
+    border-radius: 4px;
+}
+QSlider::sub-page:horizontal {
+    background: #3B82F6;
+    border-radius: 4px;
+}
+QSlider::add-page:horizontal {
+    background: #E4E7EC;
+    border-radius: 4px;
+}
+QSlider::handle:horizontal {
+    width: 20px;
+    height: 20px;
+    margin: -8px 0;
+    border-radius: 11px;
+    background: #FFFFFF;
+    border: 2px solid #3B82F6;
+}
+QSlider::groove:horizontal:disabled {
+    background: #EEF0F3;
+}
+QSlider::sub-page:horizontal:disabled {
+    background: #C7D3E6;
+}
+QSlider::handle:horizontal:disabled {
+    border: 2px solid #C7D3E6;
+}
+
+/* ================= 自动调光开关 ================= */
+QCheckBox#autoBrightnessCheck {
+    spacing: 24px;
+    color: #1E2A38;
+    font-size: 15px;
+}
+QCheckBox#autoBrightnessCheck::indicator {
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: #D0D5DD;
+}
+QCheckBox#autoBrightnessCheck::indicator:checked {
+    background-color: rgb(0, 228, 0);
+}
+
+/* ================= 遮罩 + 密码对话框 ================= */
+QFrame#overlayWidget {
+    background-color: rgba(0,0,0,140);
+}
+QFrame#dialogPanel {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+}
+QLabel#dialogTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1E2A38;
+}
+QLabel#dialogWifiName {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3B82F6;
+}
+QLineEdit#passwordEdit {
+    border: 1px solid #D0D5DD;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15px;
+    min-height: 26px;
+    background-color: #F9FAFB;
+}
+QLineEdit#passwordEdit:focus {
+    border: 1px solid #3B82F6;
+    background-color: #FFFFFF;
+}
+QLabel#dialogStatusLabel {
+    font-size: 14px;
+    color: #667085;
+}
+QPushButton#connectButton {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 28px;
+    font-size: 15px;
+    min-height: 22px;
+}
+QPushButton#connectButton:hover {
+    background-color: #2563EB;
+}
+QPushButton#connectButton:disabled {
+    background-color: #A9C4F5;
+}
+QPushButton#cancelButton {
+    background-color: #F0F2F5;
+    color: #1E2A38;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 28px;
+    font-size: 15px;
+    min-height: 22px;
+}
+QPushButton#cancelButton:hover {
+    background-color: #E4E7EC;
+}
+QPushButton#cancelButton:disabled {
+    color: #9AA5B4;
+}
+</string>
+  </property>
+  <layout class="QGridLayout" name="mainGridLayout">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <item row="0" column="0">
+    <widget class="QWidget" name="mainArea" native="true">
+     <layout class="QHBoxLayout" name="mainAreaLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="sideBar">
+        <property name="minimumSize">
+         <size>
+          <width>220</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>220</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="sideBarLayout">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>12</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="backButton">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>返回</string>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normalon>:/pics/Icons/pics/Icons/videoplayer_back_icon.png</normalon>
+            </iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>16</width>
+             <height>16</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QListWidget" name="navList">
+           <property name="frameShape">
+            <enum>QFrame::Shape::NoFrame</enum>
+           </property>
+           <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+           </property>
+           <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+           </property>
+           <property name="currentRow">
+            <number>-1</number>
+           </property>
+           <item>
+            <property name="text">
+             <string>网络</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>声音</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>亮度</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QStackedWidget" name="stackedWidget">
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="pageNetwork">
+         <layout class="QVBoxLayout" name="pageNetworkLayout">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <property name="leftMargin">
+           <number>32</number>
+          </property>
+          <property name="topMargin">
+           <number>24</number>
+          </property>
+          <property name="rightMargin">
+           <number>32</number>
+          </property>
+          <property name="bottomMargin">
+           <number>24</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="networkTitleLabel">
+            <property name="text">
+             <string>网络配置</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="currentCard">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>80</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>80</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="currentCardLayout">
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <property name="leftMargin">
+              <number>20</number>
+             </property>
+             <property name="topMargin">
+              <number>12</number>
+             </property>
+             <property name="rightMargin">
+              <number>20</number>
+             </property>
+             <property name="bottomMargin">
+              <number>12</number>
+             </property>
+             <item>
+              <layout class="QVBoxLayout" name="currentInfoLayout">
+               <property name="spacing">
+                <number>4</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="currentWifiTitle">
+                 <property name="text">
+                  <string>当前网络</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="currentWifiName">
+                 <property name="text">
+                  <string>未连接</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="currentSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="currentStatusText">
+               <property name="text">
+                <string>未连接</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="wifiHeaderLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="wifiListTitle">
+              <property name="text">
+               <string>可用网络</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="wifiHeaderSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="scanButton">
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>扫描</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QListWidget" name="wifiList">
+            <property name="frameShape">
+             <enum>QFrame::Shape::NoFrame</enum>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="pageSound">
+         <layout class="QVBoxLayout" name="pageSoundLayout">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <property name="leftMargin">
+           <number>32</number>
+          </property>
+          <property name="topMargin">
+           <number>24</number>
+          </property>
+          <property name="rightMargin">
+           <number>32</number>
+          </property>
+          <property name="bottomMargin">
+           <number>24</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="soundTitleLabel">
+            <property name="text">
+             <string>声音</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="headphoneCard">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>96</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>96</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="headphoneLayout">
+             <property name="spacing">
+              <number>20</number>
+             </property>
+             <property name="leftMargin">
+              <number>24</number>
+             </property>
+             <property name="topMargin">
+              <number>20</number>
+             </property>
+             <property name="rightMargin">
+              <number>24</number>
+             </property>
+             <property name="bottomMargin">
+              <number>20</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="headphoneLabel">
+               <property name="minimumSize">
+                <size>
+                 <width>110</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string> 耳机音量</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="headphoneSlider">
+               <property name="minimum">
+                <number>0</number>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>50</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="headphoneValue">
+               <property name="minimumSize">
+                <size>
+                 <width>48</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>50%</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="speakerCard">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>96</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>96</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="speakerLayout">
+             <property name="spacing">
+              <number>20</number>
+             </property>
+             <property name="leftMargin">
+              <number>24</number>
+             </property>
+             <property name="topMargin">
+              <number>20</number>
+             </property>
+             <property name="rightMargin">
+              <number>24</number>
+             </property>
+             <property name="bottomMargin">
+              <number>20</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="speakerLabel">
+               <property name="minimumSize">
+                <size>
+                 <width>110</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string> 喇叭音量</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="speakerSlider">
+               <property name="minimum">
+                <number>0</number>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>50</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="speakerValue">
+               <property name="minimumSize">
+                <size>
+                 <width>48</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>50%</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="soundBottomSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="pageBrightness">
+         <layout class="QVBoxLayout" name="pageBrightnessLayout">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <property name="leftMargin">
+           <number>32</number>
+          </property>
+          <property name="topMargin">
+           <number>24</number>
+          </property>
+          <property name="rightMargin">
+           <number>32</number>
+          </property>
+          <property name="bottomMargin">
+           <number>24</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="brightnessTitleLabel">
+            <property name="text">
+             <string>亮度</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="autoCard">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>80</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>80</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="autoLayout">
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <property name="leftMargin">
+              <number>24</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>24</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="autoLabel">
+               <property name="text">
+                <string> 自动调光</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="autoSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="autoBrightnessCheck">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="brightnessCard">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>80</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>80</height>
+             </size>
+            </property>
+            <layout class="QHBoxLayout" name="brightnessLayout">
+             <property name="spacing">
+              <number>20</number>
+             </property>
+             <property name="leftMargin">
+              <number>24</number>
+             </property>
+             <property name="topMargin">
+              <number>16</number>
+             </property>
+             <property name="rightMargin">
+              <number>24</number>
+             </property>
+             <property name="bottomMargin">
+              <number>16</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="brightnessLabel">
+               <property name="minimumSize">
+                <size>
+                 <width>110</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string> 屏幕亮度</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="brightnessSlider">
+               <property name="enabled">
+                <bool>false</bool>
+               </property>
+               <property name="minimum">
+                <number>0</number>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>50</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="brightnessValue">
+               <property name="minimumSize">
+                <size>
+                 <width>48</width>
+                 <height>0</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>60%</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="brightnessBottomSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="0" column="0">
+    <widget class="QFrame" name="overlayWidget">
+     <property name="visible">
+      <bool>false</bool>
+     </property>
+     <layout class="QGridLayout" name="overlayLayout">
+      <item row="0" column="0">
+       <widget class="QFrame" name="dialogPanel">
+        <property name="minimumSize">
+         <size>
+          <width>420</width>
+          <height>280</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>420</width>
+          <height>280</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="dialogLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>28</number>
+         </property>
+         <property name="topMargin">
+          <number>24</number>
+         </property>
+         <property name="rightMargin">
+          <number>28</number>
+         </property>
+         <property name="bottomMargin">
+          <number>24</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="dialogTitle">
+           <property name="text">
+            <string>连接到 WiFi</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="dialogWifiName">
+           <property name="text">
+            <string>Home-WiFi</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="passwordEdit">
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
+           <property name="placeholderText">
+            <string>请输入密码</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="dialogStatusLabel">
+           <property name="text">
+            <string>请输入密码</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="dialogSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="dialogButtonLayout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <item>
+            <spacer name="dialogBtnLeftSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="cancelButton">
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>取消</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="connectButton">
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>连接</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>navList</sender>
+   <signal>currentRowChanged(int)</signal>
+   <receiver>stackedWidget</receiver>
+   <slot>setCurrentIndex(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>20</x>
+     <y>88</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>240</x>
+     <y>20</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

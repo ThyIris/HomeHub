@@ -1,0 +1,1 @@
+savedcmd_Beep_driver.ko := arm-none-linux-gnueabihf-ld -r -EL -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /home/lqf/Linux/linux-imx/scripts/module.lds -o Beep_driver.ko Beep_driver.o Beep_driver.mod.o .module-common.o

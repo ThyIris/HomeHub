@@ -1,0 +1,9 @@
+-rootPath
+/home/lqf/IMX6ULL_Project/Application/guid
+-cmake-output
+-output-file
+/home/lqf/IMX6ULL_Project/Application/guid/build/.qt/qml_imports/guid_build.cmake
+-importPath
+/home/lqf/IMX6ULL_Project/Application/guid/build
+-importPath
+/home/lqf/qt-cmake/arm-buildroot-linux-gnueabihf/sysroot/usr/lib/qt6/qml

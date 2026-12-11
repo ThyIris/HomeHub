@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>WifiConfigDialog</class>
+ <widget class="QDialog" name="WifiConfigDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>310</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Wi-Fi 配置</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #FFFFFF;
+}
+QLabel#titleLabel {
+    color: #1E2A38;
+    font-size: 24px;
+    font-weight: bold;
+    background: transparent;
+}
+QLabel#prioLabel, QLabel#pwdLabel {
+    color: #667085;
+    font-size: 16px;
+    background: transparent;
+}
+QLabel#statusLabel {
+    color: #3B82F6;
+    font-size: 15px;
+    background: transparent;
+}
+QComboBox#priorityCombo {
+    background-color: #F5F7FA;
+    border: 1px solid #E4E7EC;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 16px;
+    color: #1E2A38;
+    min-height: 24px;
+}
+QComboBox#priorityCombo:hover {
+    border: 1px solid #3B82F6;
+    background-color: #FFFFFF;
+}
+QComboBox#priorityCombo:on {
+    border: 1px solid #3B82F6;
+    background-color: #FFFFFF;
+}
+QComboBox#priorityCombo::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+    background: transparent;
+}
+QComboBox#priorityCombo::down-arrow {
+    image: url(:/pics/Icons/pics/Icons/down.png);
+    width: 14px;
+    height: 14px;
+}
+QComboBox#priorityCombo QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #E4E7EC;
+    border-radius: 8px;
+    padding: 4px;
+    font-size: 16px;
+    color: #1E2A38;
+    outline: none;
+}
+QComboBox#priorityCombo QAbstractItemView::item {
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #1E2A38;
+}
+QComboBox#priorityCombo QAbstractItemView::item:selected {
+    background-color: #EBF2FE;
+    color: #1E2A38;
+}
+QComboBox#priorityCombo QAbstractItemView::item:hover {
+    background-color: #F5F7FA;
+    color: #1E2A38;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 4px 2px 4px 2px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical {
+    background: #CBD5E1;
+    min-height: 28px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #94A3B8;
+}
+QScrollBar::handle:vertical:pressed {
+    background: #64748B;
+}
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+    width: 0px;
+    border: none;
+    background: none;
+}
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+QLineEdit#passwordEdit {
+    background-color: #F5F7FA;
+    border: 1px solid #E4E7EC;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: #1E2A38;
+    min-height: 24px;
+}
+QLineEdit#passwordEdit:focus {
+    border: 1px solid #3B82F6;
+    background-color: #FFFFFF;
+}
+QPushButton#cancelBtn {
+    background-color: #F0F2F5;
+    color: #1E2A38;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    min-height: 42px;
+    min-width: 100px;
+}
+QPushButton#cancelBtn:hover {
+    background-color: #E4E7EC;
+}
+QPushButton#cancelBtn:pressed {
+    background-color: #D0D5DD;
+}
+QPushButton#okBtn {
+    background-color: rgb(48, 48, 48);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 42px;
+    min-width: 100px;
+}
+QPushButton#okBtn:hover {
+    background-color: rgb(64, 64, 64);
+}
+QPushButton#okBtn:pressed {
+    background-color: rgb(80, 80, 80);
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>16</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>16</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="titleLabel">
+     <property name="text">
+      <string>Wi-Fi 配置</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="formLayout">
+     <property name="spacing">
+      <number>24</number>
+     </property>
+     <item>
+      <layout class="QVBoxLayout" name="prioLayout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="prioLabel">
+         <property name="text">
+          <string>网络优先级</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="priorityCombo">
+         <property name="minimumSize">
+          <size>
+           <width>200</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="focusPolicy">
+          <enum>Qt::FocusPolicy::NoFocus</enum>
+         </property>
+         <property name="maxVisibleItems">
+          <number>8</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="pwdLayout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="pwdLabel">
+         <property name="text">
+          <string>Wi-Fi 密码</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="passwordEdit">
+         <property name="minimumSize">
+          <size>
+           <width>520</width>
+           <height>46</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="statusLabel">
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="btnLayout">
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelBtn">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::NoFocus</enum>
+       </property>
+       <property name="text">
+        <string>取消</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="okBtn">
+       <property name="focusPolicy">
+        <enum>Qt::FocusPolicy::NoFocus</enum>
+       </property>
+       <property name="text">
+        <string>确定</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

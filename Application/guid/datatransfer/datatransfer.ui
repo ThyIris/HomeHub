@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DataTransfer</class>
+ <widget class="QDialog" name="DataTransfer">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>数据导入导出</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ================= 主窗口背景 ================= */
+QDialog#DataTransfer {
+    background-color: #F0F2F5;
+}
+
+/* ================= 左侧栏（对齐 settings.ui） ================= */
+QFrame#sideBar {
+    background-color: #1E2A38;
+}
+
+QPushButton#backButton {
+    color: #FFFFFF;
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding-left: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#backButton:hover {
+    background-color: rgba(255, 255, 255, 25);
+}
+QPushButton#backButton:pressed {
+    background-color: rgba(255, 255, 255, 45);
+}
+
+QLabel#sideTitleLabel {
+    color: #8A99A8;
+    background: transparent;
+    padding-left: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#exportTabBtn,
+QPushButton#importTabBtn {
+    color: #FFFFFF;
+    background-color: transparent;
+    border: none;
+    padding-left: 0px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#exportTabBtn:hover,
+QPushButton#importTabBtn:hover {
+    background-color: rgba(255, 255, 255, 15);
+    color: #FFFFFF;
+}
+QPushButton#exportTabBtn:checked,
+QPushButton#importTabBtn:checked {
+    background-color: rgba(59, 130, 246, 50);
+    color: #FFFFFF;
+    border-left: 3px solid #3B82F6;
+}
+
+/* ================= 右侧主区 ================= */
+QWidget#rightArea {
+    background-color: #F0F2F5;
+}
+
+QLabel#pageTitleLabel {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+    background: transparent;
+}
+
+QLabel#pathHintLabel {
+    color: #667085;
+    font-size: 12px;
+    margin-right:4px;
+    background: transparent;
+}
+
+/* ================= 顶部 6 分类卡片条 ================= */
+QFrame#categoryBar {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+QFrame#categoryBar QPushButton {
+    color: #1E2A38;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 6px 14px;
+}
+QFrame#categoryBar QPushButton:hover {
+    background-color: #F5F7FA;
+}
+QFrame#categoryBar QPushButton:checked {
+    background-color: #EBF2FE;
+    color: #3B82F6;
+}
+
+/* ================= 文件列表卡片 ================= */
+QListWidget#fileList {
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    padding: 8px;
+    font-size: 15px;
+    color: #1E2A38;
+}
+QListWidget#fileList::item {
+    height: 48px;
+    padding-left: 16px;
+    border-radius: 10px;
+    border-bottom: 1px solid #F0F2F5;
+}
+QListWidget#fileList::item:hover {
+    border-radius: 10px;
+    background-color: #F5F7FA;
+}
+QListWidget#fileList::item:selected {
+    border-radius: 10px;
+    background-color: #EBF2FE;
+    color: #1E2A38;
+}
+
+/* ================= 底部栏 ================= */
+QLabel#countLabel {
+    font-size: 16px;
+    color: #667085;
+    background: transparent;
+}
+
+QPushButton#selectAllBtn {
+    background-color: #FFFFFF;
+    color: #1E2A38;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#selectAllBtn:hover {
+    background-color: #E4E7EC;
+}
+
+QPushButton#actionBtn {
+    background-color: rgb(48, 48, 48);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 24px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#actionBtn:hover {
+    background-color: rgb(64, 64, 64);
+}
+QPushButton#actionBtn:disabled {
+    background-color: rgba(48, 48, 48, 100);
+    color: #FFFFFF;
+}
+
+/* ================= 滚动条 ================= */
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 4px 0;
+}
+QScrollBar::handle:vertical {
+    background: #D0D5DD;
+    border-radius: 3px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #B8C4D0;
+}
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+}
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+QPushButton#deleteBtn {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QPushButton#deleteBtn:hover {
+    background-color: #B91C1C;
+}
+QPushButton#deleteBtn:pressed {
+    background-color: #991B1B;
+}
+QPushButton#deleteBtn:disabled {
+    background-color: rgba(220, 38, 38, 90);
+    color: #FFFFFF;
+}
+</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="sideBar">
+     <property name="minimumSize">
+      <size>
+       <width>220</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>220</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <layout class="QVBoxLayout" name="sideBarLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QPushButton" name="backButton">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>返回</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normalon>:/pics/Icons/pics/Icons/videoplayer_back_icon.png</normalon>
+         </iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportTabBtn">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>52</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>导 出</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="importTabBtn">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>52</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>导 入</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="sideBottomSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="rightArea" native="true">
+     <layout class="QVBoxLayout" name="rightLayout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>32</number>
+      </property>
+      <property name="topMargin">
+       <number>24</number>
+      </property>
+      <property name="rightMargin">
+       <number>32</number>
+      </property>
+      <property name="bottomMargin">
+       <number>24</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="headerRow">
+        <item>
+         <widget class="QLabel" name="pageTitleLabel">
+          <property name="text">
+           <string>数据导出</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="headerSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="pathHintLabel">
+          <property name="text">
+           <string>源目录：</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QFrame" name="categoryBar">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>56</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>56</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="categoryLayout">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+         <property name="topMargin">
+          <number>8</number>
+         </property>
+         <property name="rightMargin">
+          <number>12</number>
+         </property>
+         <property name="bottomMargin">
+          <number>8</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="catAlbumBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>相册</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="catMusicBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>音乐</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="catRecordBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>录音</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="catVideoBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>视频</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="catNoteBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>笔记</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="catDbBtn">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string>数据库</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QListWidget" name="fileList">
+        <property name="layoutDirection">
+         <enum>Qt::LayoutDirection::LeftToRight</enum>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="horizontalScrollBarPolicy">
+         <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+        </property>
+        <property name="selectionMode">
+         <enum>QAbstractItemView::SelectionMode::MultiSelection</enum>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>32</width>
+          <height>32</height>
+         </size>
+        </property>
+        <property name="verticalScrollMode">
+         <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+        </property>
+        <property name="uniformItemSizes">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="bottomBarLayout">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="countLabel">
+          <property name="text">
+           <string>已选 0 / 0 项</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeType">
+           <enum>QSizePolicy::Policy::Fixed</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>16</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="deleteBtn">
+          <property name="minimumSize">
+           <size>
+            <width>104</width>
+            <height>42</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>删除</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="bottomSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="selectAllBtn">
+          <property name="minimumSize">
+           <size>
+            <width>104</width>
+            <height>42</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>全选</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="actionBtn">
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>42</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>导出</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

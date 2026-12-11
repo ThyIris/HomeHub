@@ -1,0 +1,24 @@
+{
+    "files.associations": {
+        "devs_init.h": "c",
+        "of_gpio.h": "c",
+        "file_ops.h": "c",
+        "i2c.h": "c",
+        "ap3216c.h": "c",
+        "icm20608.h": "c",
+        "ft5426.h": "c",
+        "iic.h": "c",
+        "mt.h": "c",
+        "input.h": "c",
+        "iio.h": "c",
+        "indio.h": "c"
+    },
+    "files.exclude": {
+        "Driver/Src/.*":true,
+        "Driver/Src/*.o":true,
+        "Driver/*.*o*":true,
+        "Driver/*.symvers":true,
+    },
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+    "c-cpp-flylint.flexelint.enable": false
+}

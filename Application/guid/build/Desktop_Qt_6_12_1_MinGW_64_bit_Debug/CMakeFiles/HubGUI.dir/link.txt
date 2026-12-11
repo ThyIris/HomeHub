@@ -1,0 +1,3 @@
+D:\LQF\Program\QT\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\HubGUI.dir/objects.a
+D:\LQF\Program\QT\Tools\mingw1510_64\bin\ar.exe qc CMakeFiles\HubGUI.dir/objects.a @CMakeFiles\HubGUI.dir\objects1.rsp
+D:\LQF\Program\QT\Tools\mingw1510_64\bin\g++.exe -g -mwindows -Wl,--whole-archive CMakeFiles\HubGUI.dir/objects.a -Wl,--no-whole-archive -o HubGUI.exe -Wl,--out-implib,libHubGUI.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\HubGUI.dir\linkLibs.rsp

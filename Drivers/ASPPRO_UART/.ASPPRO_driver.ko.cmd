@@ -1,0 +1,1 @@
+savedcmd_ASPPRO_driver.ko := arm-none-linux-gnueabihf-ld -r -EL -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /home/lqf/Linux/linux-imx/scripts/module.lds -o ASPPRO_driver.ko ASPPRO_driver.o ASPPRO_driver.mod.o .module-common.o

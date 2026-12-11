@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Schedule</class>
+ <widget class="QDialog" name="Calendar">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1024</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>日程提醒</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ================= 整体 ================= */
+QDialog#Schedule {
+    background-color: #F0F2F5;
+}
+
+QLabel#TitleLabel {
+    color: #1E2A38;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ================= 返回按钮 ================= */
+QPushButton#backButton, QPushButton#backButton_2 {
+    color: #1E2A38;
+    background: transparent;
+    border: none;
+    padding-left: 8px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QPushButton#backButton:hover   { color: #3B82F6; }
+QPushButton#backButton:pressed { color: #2563EB; }
+
+/* ================= 日历 ================= */
+QCalendarWidget#calendarWidget {
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+}
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #FFFFFF;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+QCalendarWidget QToolButton {
+    color: #1E2A38;
+    background: transparent;
+    border: none;
+    padding: 8px 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+QCalendarWidget QToolButton:hover { background-color: #EBF2FE; border-radius: 6px; }
+QCalendarWidget QAbstractItemView:enabled {
+    background-color: #FFFFFF;
+    color: #1E2A38;
+    selection-background-color: #3B82F6;
+    selection-color: #FFFFFF;
+    font-size: 16px;
+    outline: none;
+}
+QCalendarWidget QAbstractItemView:disabled {
+    color: #C7D3E6;
+}
+
+/* ================= 右侧日期标题 ================= */
+QLabel#dateTitleLabel {
+    color: #1E2A38;
+    font-size: 18px;
+    font-weight: bold;
+    background: transparent;
+    margin-left:8px;
+}
+
+/* ================= 日程列表 ================= */
+QListWidget#scheduleList {
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    color: #1E2A38;
+}
+QListWidget#scheduleList::item {
+    height: 48px;
+    padding-left: 20px;
+    border-bottom: 1px solid #F0F2F5;
+}
+QListWidget#scheduleList::item:hover   { background-color: #F5F7FA; }
+QListWidget#scheduleList::item:selected {
+    background-color: #EBF2FE;
+    color: #1E2A38;
+}
+
+/* ================= 添加按钮 ================= */
+QPushButton#addButton {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 48px;
+}
+QPushButton#addButton:hover   { background-color: #2563EB; }
+QPushButton#addButton:pressed { background-color: #1D4ED8; }
+
+/* ================= 滚动条 ================= */
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #D0D5DD;
+    border-radius: 3px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover { background: #B8C4D0; }
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical { background: transparent; }
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <property name="leftMargin">
+    <number>16</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>16</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="topBarLayout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="backButton">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>返回</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="topSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="TitleLabel">
+       <property name="text">
+        <string>日 程</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="backButton_2">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout" stretch="3,2">
+     <property name="spacing">
+      <number>32</number>
+     </property>
+     <property name="leftMargin">
+      <number>12</number>
+     </property>
+     <property name="rightMargin">
+      <number>12</number>
+     </property>
+     <property name="bottomMargin">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QCalendarWidget" name="calendarWidget">
+       <property name="minimumSize">
+        <size>
+         <width>480</width>
+         <height>480</height>
+        </size>
+       </property>
+       <property name="gridVisible">
+        <bool>false</bool>
+       </property>
+       <property name="verticalHeaderFormat">
+        <enum>QCalendarWidget::VerticalHeaderFormat::NoVerticalHeader</enum>
+       </property>
+       <property name="navigationBarVisible">
+        <bool>true</bool>
+       </property>
+       <property name="dateEditEnabled">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="rightLayout">
+       <property name="spacing">
+        <number>4</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="dateTitleLabel">
+         <property name="text">
+          <string>当日提醒</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="scheduleList">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>480</height>
+          </size>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::Shape::NoFrame</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+         </property>
+         <property name="verticalScrollMode">
+          <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="addButton">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>＋  添加日程</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

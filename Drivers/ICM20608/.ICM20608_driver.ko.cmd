@@ -1,0 +1,1 @@
+savedcmd_ICM20608_driver.ko := arm-none-linux-gnueabihf-ld -r -EL -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /home/lqf/Linux/linux-imx/scripts/module.lds -o ICM20608_driver.ko ICM20608_driver.o ICM20608_driver.mod.o .module-common.o

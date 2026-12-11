@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/lqf/IMX6ULL_Project/Application/watchdogd/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
