@@ -1,0 +1,7 @@
+MX6ULL_LQF BOARD
+S:	Maintained
+F:	board/nxp/mx6ull_lqf/
+F:	include/configs/mx6ull_lqf.h
+F:	configs/mx6ull_lqf_defconfig
+F:	configs/mx6ull_lqf_plugin_defconfig
+F:	configs/mx6ulz_lqf_defconfig
